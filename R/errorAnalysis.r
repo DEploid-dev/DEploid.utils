@@ -173,7 +173,9 @@ dEploidOutError_3 <- function(h.pair, h.pair.true, rel.cost.switch = 2, do.plot 
 
   dropTimes <- sum(diff(drop.strain) != 0)
   dropError <- sum(drop.strain != 0)
-  cat("\nDecoding gives:\nNo. switches:\t", n.s - dropTimes, "\nNo. GT errs:\t", n.gt, "\nNo. Drop errs:\t", dropError, "\n")
+  message(paste0("\nDecoding gives:\nNo. switches:\t", n.s - dropTimes,
+                 "\nNo. GT errs:\t", n.gt,
+                 "\nNo. Drop errs:\t", dropError, "\n"))
   return(list(
     switchError = n.s - dropTimes,
     mutError = n.gt,
@@ -299,7 +301,10 @@ dEploidOutError_2 <- function(h.pair, h.pair.true, rel.cost.switch = 2, do.plot 
   #    definite.switch = sum(!changed.permn.at %in% changed.k.eff.at)
   dropTimes <- sum(diff(drop.strain) != 0) # length(changed.k.eff.at)
   dropError <- sum(drop.strain != 0)
-  cat("\nDecoding gives:\nNo. switches:\t", n.s - dropTimes, "\nNo. GT errs:\t", n.gt, "\nNo. Drop switches", dropTimes, "\nNo. Drop errs:\t", dropError, "\n")
+  message(paste0("\nDecoding gives:\nNo. switches:\t",n.s - dropTimes,
+                 "\nNo. GT errs:\t", n.gt,
+                 "\nNo. Drop switches", dropTimes,
+                 "\nNo. Drop errs:\t", dropError, "\n"))
 
 
   hap.pair.true.idx <- array(unlist(possible.permn[op]), c(2, length(op)))
