@@ -132,7 +132,7 @@ plot_total_coverage <- function(ref, alt, chroms, cex.lab = 1, cex.main = 1, cex
 }
 
 
-fun_dataExplore <- function(coverage, PLAF, prefix = "", pdfBool, threshold = 0.995, window.size = 10) {
+fun_dataExplore <- function(coverage, PLAF, prefix = tempdir(), pdfBool, threshold = 0.995, window.size = 10) {
   #    PLAF = plafInfo$PLAF
   ref <- coverage$refCount
   alt <- coverage$altCount
@@ -189,7 +189,7 @@ fun_dataExplore <- function(coverage, PLAF, prefix = "", pdfBool, threshold = 0.
 }
 
 
-fun_interpretDEploid_best <- function(coverage, PLAF, dEploidPrefix, prefix = "", exclude, pdfBool) {
+fun_interpretDEploid_best <- function(coverage, PLAF, dEploidPrefix, prefix = tempdir(), exclude, pdfBool) {
   ref <- coverage$refCount
   alt <- coverage$altCount
 
@@ -243,7 +243,7 @@ fun_interpretDEploid_best <- function(coverage, PLAF, dEploidPrefix, prefix = ""
 }
 
 
-fun_interpretDEploid_1 <- function(coverage, PLAF, dEploidPrefix, prefix = "", exclude, pdfBool) {
+fun_interpretDEploid_1 <- function(coverage, PLAF, dEploidPrefix, prefix = tempdir(), exclude, pdfBool) {
   #    PLAF = plafInfo$PLAF
   ref <- coverage$refCount
   alt <- coverage$altCount
@@ -375,7 +375,7 @@ plot_wsaf_vs_index <- function(coverage, expWSAF = c(), expWSAFChrom = c(), excl
 }
 
 
-fun_interpretDEploid_2 <- function(coverage, dEploidPrefix, prefix = "", exclude, pdfBool, ringBool = FALSE, dEploid_v = "classic") {
+fun_interpretDEploid_2 <- function(coverage, dEploidPrefix, prefix = tempdir(), exclude, pdfBool, ringBool = FALSE, dEploid_v = "classic") {
   dEploidOutput <- fun_dEploidPrefix(dEploidPrefix, dEploid_v)
   if (dEploid_v == "classic") {
     tmpProp <- read.table(dEploidOutput$propFileName, header = F)
@@ -464,7 +464,7 @@ plot_postProb_ofCase <- function(inPrefix, outPrefix, case, strainNumber, pdfBoo
 }
 
 
-fun_interpretDEploid_3 <- function(inPrefix, outPrefix = "", pdfBool, inbreeding = FALSE) {
+fun_interpretDEploid_3 <- function(inPrefix, outPrefix = tempdir(), pdfBool, inbreeding = FALSE) {
   strainI <- 0
   while (file.exists(paste(inPrefix, ".single", strainI, sep = ""))) {
     plot_postProb_ofCase(inPrefix, outPrefix, paste("single", strainI, sep = ""), strainI, pdfBool)
@@ -476,7 +476,7 @@ fun_interpretDEploid_3 <- function(inPrefix, outPrefix = "", pdfBool, inbreeding
 }
 
 
-fun_interpretDEploid_4 <- function(inPrefix, outPrefix = "", pdfBool) {
+fun_interpretDEploid_4 <- function(inPrefix, outPrefix = tempdir(), pdfBool) {
   inFile <- paste(inPrefix, ".ibd.probs", sep = "")
   if (!file.exists(inFile)) {
     warning("In file not exist")
@@ -508,7 +508,7 @@ fun_interpretDEploid_4 <- function(inPrefix, outPrefix = "", pdfBool) {
 }
 
 
-fun_interpretDEploid_3_ring <- function(inPrefix, outPrefix = "", pdfBool, inbreeding = FALSE, coverage, exclude, ringDecreasingOrder, trackHeight = 0.8, transformP = FALSE) {
+fun_interpretDEploid_3_ring <- function(inPrefix, outPrefix = tempdir(), pdfBool, inbreeding = FALSE, coverage, exclude, ringDecreasingOrder, trackHeight = 0.8, transformP = FALSE) {
   if (pdfBool == TRUE) {
     cexSize <- 3
     if (inbreeding) {
@@ -639,7 +639,7 @@ plot_ibd_change <- function(changeAt, titlePrefix, nFigures) {
 }
 
 
-# fun_interpretDEploid_4 <- function(inPrefix, outPrefix = "", pdfBool){
+# fun_interpretDEploid_4 <- function(inPrefix, outPrefix = tempdir(), pdfBool){
 #    fileName = paste(inPrefix, ".extra", sep = "")
 #    if ( file.exists(fileName) ){
 #        obj = read.table(fileName , header=T)
