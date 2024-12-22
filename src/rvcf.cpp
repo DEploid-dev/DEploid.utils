@@ -1,5 +1,5 @@
 #include <Rcpp.h>
-#include "vcf/vcfReader.hpp"
+#include "vcf/src/vcfReader.hpp"
 
 using namespace Rcpp;
 
