@@ -1,3 +1,7 @@
-# DEploid.utils 0.0.0.9000
+# DEploid.utils v0.0.2
 
-* First release.
+ * Use submodules to manage code.
+
+# DEploid.utils v0.0.1
+
+ * First release.
