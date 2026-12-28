@@ -36,3 +36,4 @@ RoxygenNote: 7.3.2
 Encoding: UTF-8
 Date: 2024-12-22
 License: Apache License (>= 2)
+SystemRequirements: zlib
